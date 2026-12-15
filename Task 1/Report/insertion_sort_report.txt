@@ -1,0 +1,72 @@
+**************************************************************
+Performance Evaluation & Experimental Report: Insertion Sort
+**************************************************************
+
+
+1. Project Overview (نظرة عامة على التجربة)
+--------------------------------------------------------------
+This report evaluates the practical efficiency of the Insertion 
+Sort algorithm across three primary data scenarios:
+
+  * Pre-Sorted Input    : O(n)
+  * Reverse-Sorted      : O(n^2)
+  * Randomized Input    : O(n^2)
+
+Testing was conducted on array sizes (n) spanning from 100 to 
+5,000 elements. By recording core low-level metrics—specifically 
+element comparisons and array shifts—the experimental data 
+confirms the theoretical asymptotic complexity bounds.
+
+
+2. Experimental Results & Observations (النتائج والملاحظات)
+--------------------------------------------------------------
+[Best Case — Already Sorted Data]
+  * Execution time scales linearly: O(n).
+  * Every item undergoes a single comparison with zero memory 
+    shifts, keeping processor overhead at a minimum.
+
+[Worst Case — Descending / Reverse Order]
+  * Execution time follows a strict quadratic curve: O(n^2).
+  * Shift operations grow proportionally to n(n-1)/2, leading to 
+    heavy memory-write overhead and steep runtime increases as n 
+    reaches 5,000.
+
+[Average Case — Unordered / Random Data]
+  * Demonstrates quadratic complexity: Theta(n^2). On average, 
+    each element shifts across half of the sorted portion, 
+    requiring roughly 50% of the worst-case operations.
+
+
+3. Comparative Benchmark: Insertion Sort vs. Merge Sort
+--------------------------------------------------------------
+
+===================================================================================
+Criteria            | Insertion Sort                | Merge Sort
+===================================================================================
+Best-Case Runtime   | O(n)                          | O(n log n)
+                    | (Optimal for sorted inputs)   | (Divides array regardless)
+-----------------------------------------------------------------------------------
+Worst-Case Runtime  | O(n^2)                        | O(n log n)
+                    | (Degrades on large/reversed)  | (Guaranteed upper bound)
+-----------------------------------------------------------------------------------
+Auxiliary Memory    | O(1)                          | O(n)
+                    | (Sorts in-place)              | (Needs extra buffer space)
+-----------------------------------------------------------------------------------
+Main Performance    | Frequent array shifts and     | Recursion stack depth and
+Bottleneck          | element swaps                 | dynamic memory allocation
+-----------------------------------------------------------------------------------
+Recommended Usage   | Small arrays (n <= 20) or     | Large-scale datasets needing
+                    | nearly ordered sequences      | predictable O(n log n) speed
+===================================================================================
+
+
+4. Final Summary (الخلاصة)
+--------------------------------------------------------------
+Insertion Sort remains a strong choice for small input sizes or 
+nearly sorted data streams thanks to its O(1) space efficiency 
+and minimal constant overhead.
+
+Conversely, when scaling to large, unsorted collections, its 
+O(n^2) quadratic growth becomes a bottleneck, making divide-and-
+conquer techniques such as Merge Sort far better suited for 
+high-volume sorting tasks.
