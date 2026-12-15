@@ -1,0 +1,16 @@
+case,algorithm,slope(n>=2000),time_at_largest_n_s,largest_n
+random,insertion,2.04,1.0305,10000
+random,merge,1.13,0.1500,100000
+random,python sorted(),1.13,0.0147,100000
+random,quick (last pivot),1.11,0.0962,100000
+random,quick (random pivot),1.07,0.1160,100000
+reversed,insertion,2.06,2.0705,10000
+reversed,merge,1.09,0.0967,100000
+reversed,python sorted(),1.06,0.0007,100000
+reversed,quick (last pivot),1.99,1.6268,10000
+reversed,quick (random pivot),1.07,0.1038,100000
+sorted,insertion,1.01,0.0057,100000
+sorted,merge,1.06,0.0957,100000
+sorted,python sorted(),1.09,0.0006,100000
+sorted,quick (last pivot),2.03,2.3986,10000
+sorted,quick (random pivot),1.06,0.1043,100000
